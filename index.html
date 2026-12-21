@@ -448,7 +448,7 @@ if(!calm.matches){
     show(0);
     // wait until the line has finished falling into place, then count slowly
     const host=el.closest('li,dt,p')||el;
-    setTimeout(()=>Promise.all(host.getAnimations().map(a=>a.finished.catch(()=>{}))).then(()=>setTimeout(()=>{const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/2400);show(k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},150)),80);
+    setTimeout(()=>Promise.all(host.getAnimations().map(a=>a.finished.catch(()=>{}))).then(()=>setTimeout(()=>{const t0=performance.now(),f=t=>{const k=Math.min(1,(t-t0)/1800);show(k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)},150)),80);
   };
   const cnt=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){cnt.unobserve(e.target);up(e.target)}},{threshold:.6});
   document.querySelectorAll('.n').forEach(n=>cnt.observe(n));
